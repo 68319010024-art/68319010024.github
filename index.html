@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าแรก - ยินดีต้อนรับ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .container.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .welcome-text {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #764ba2;
+            background: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: none; /* ซ่อนไว้ก่อนจนกว่าจะใส่ชื่อ */
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1 id="greetingTitle">สวัสดีวันใหม่</h1>
+        <p class="welcome-text" id="welcomeMessage">กำลังโหลดข้อมูล...</p>
+        <a href="page2.html" class="btn" id="nextPageBtn">เข้าสู่เว็บไซต์</a>
+    </div>
+
+    <script>
+        // ทำงานทันทีเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('mainContainer');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const greetingTitle = document.getElementById('greetingTitle');
+            const btn = document.getElementById('nextPageBtn');
+
+            // แสดงหน้าต่าง Prompt รับชื่อ
+            let userName = prompt("กรุณากรอกชื่อผู้ใช้ของคุณ:");
+
+            // ตรวจสอบกรณีไม่ได้กรอกชื่อ หรือกด Cancel
+            if (userName === null || userName.trim() === "") {
+                userName = "ผู้มาเยือน";
+            }
+
+            // แสดงผลข้อความต้อนรับบนหน้าเว็บ
+            greetingTitle.innerText = `ยินดีต้อนรับคุณ ${userName}!`;
+            welcomeMessage.innerText = "ยินดีต้อนรับเข้าสู่ระบบ ข้อมูลของคุณได้รับการบันทึกเรียบร้อยแล้ว กดปุ่มด้านล่างเพื่อเดินทางไปยังหน้าถัดไป";
+            
+            // แสดงกล่องข้อความและปุ่มกด
+            container.classList.add('show');
+            btn.style.display = 'inline-block';
+        });
+    </script>
+</body>
+</html>

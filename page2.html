@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก - ยินดีต้อนรับเข้าสู่ระบบ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .content {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #00f2fe;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #a0aec0;
+        }
+
+        .back-btn {
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #fff;
+            color: #2b5876;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <h1>เข้าสู่หน้าภายในเว็บไซต์สำเร็จ!</h1>
+        <p>นี่คือหน้าหลักหลังจากที่คุณทำการลงชื่อเข้าใช้เรียบร้อยแล้ว</p>
+        <a href="index.html" class="back-btn">กลับไปหน้าแรก</a>
+    </div>
+
+</body>
+</html>
